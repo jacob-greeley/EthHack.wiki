@@ -1,3 +1,3 @@
 
 
-- **[Week 2 - Windows Local Privilege Escalation](Windows Local Privilege Escalation)**
+**[Week 2 - Windows Local Privilege Escalation](Windows Local Privilege Escalation)**

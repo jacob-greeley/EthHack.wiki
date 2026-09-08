@@ -465,6 +465,7 @@ https://github.com/user-attachments/assets/03648594-2e67-4f89-8591-a32218964334
 ## Vulnerabilities exploited for this task:
 
 Before running make sure msf is updated 
+
 msfconsole -q
 
 ### Unquoted Service path

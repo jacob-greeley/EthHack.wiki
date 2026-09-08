@@ -35,6 +35,7 @@ Before trusting any output, I checked WinPEAS's own file hash. I couldn't find a
 Ran `.\winPEAS.ps1 > winpeas_output_jacob.txt` to save the full output to a file instead of scrolling through the console:
 
 ![winPEAS.ps1 banner and advisory](./images/winpeas-ps1-banner.png)
+<img width="836" height="486" alt="winpeas-ps1-banner" src="https://github.com/user-attachments/assets/5e6dcba3-b0a2-4adb-93ae-1a790a5cffbb" />
 
 This is where the output was saved and what the curated system information section looks like:
 
@@ -68,6 +69,7 @@ For me the full scan never completed — it froze and wouldn't progress any furt
 The lab environment intentionally seeds ten privilege escalation vulnerabilities into the VM. Here's the setup script's output confirming what it configured:
 
 ![Lab setup script creating the ten vulnerabilities](./images/lab-setup-script-output.png)
+<img width="551" height="595" alt="lab-setup-script-output" src="https://github.com/user-attachments/assets/cd92dd2e-163c-4e8b-925d-4d972002bbdd" />
 
 Vulnerabilities configured:
 
@@ -95,6 +97,7 @@ It elevates privileges by abusing Windows path parsing behavior. When Windows fi
 Found under Services Information, in the list of non-Microsoft services. VulnSvc runs from an unquoted path with spaces, and champuser has AllAccess to it.
 
 ![VulnSvc unquoted service path highlighted in the services list](./images/vuln1-unquoted-service-path.png)
+<img width="2048" height="1463" alt="vuln1-unquoted-service-path" src="https://github.com/user-attachments/assets/7ac34b8a-40fd-4c00-9769-7c33d9c569bc" />
 
 I also tried to confirm it with `wmic`. The command I found online was:
 
@@ -109,6 +112,7 @@ wmic service get name,pathname,displayname,startmode | findstr /i /v "C:\Windows
 ```
 
 ![wmic output listing the unquoted service paths](./images/wmic-unquoted-services.png)
+<img width="781" height="136" alt="wmic-unquoted-services" src="https://github.com/user-attachments/assets/37a7ffeb-7de7-481e-80d9-25f3b3b251c2" />
 
 **How to Exploit**
 
@@ -136,10 +140,12 @@ This is a group policy setting that removes the privilege check on the Windows I
 Found under the AlwaysInstallElevated check. Both the HKLM and HKCU registry values are set to 1, meaning any user can install an MSI package with SYSTEM privileges.
 
 ![AlwaysInstallElevated set to 1 in both HKLM and HKCU](./images/vuln2-alwaysinstallelevated.png)
+<img width="2048" height="1017" alt="vuln2-alwaysinstallelevated" src="https://github.com/user-attachments/assets/0cf571cd-f83a-41bc-b068-d3bed1ad018a" />
 
 My machine originally only showed HKLM set to 1 — this just means that because HKCU isn't listed, it's a simple misconfiguration, since both HKLM and HKCU need to be set to 1. Since only one was set, the policy is considered incomplete and Windows Installer won't elevate; it falls back to running with the current user's normal, non-elevated privileges.
 
 ![Detail view showing only HKLM set to 1](./images/alwaysinstallelevated-hklm-detail.png)
+<img width="729" height="53" alt="alwaysinstallelevated-hklm-detail" src="https://github.com/user-attachments/assets/710dfe95-03f7-40c4-8763-2ff0b3be25ba" />
 
 **How to Exploit**
 
@@ -167,6 +173,7 @@ The weakness is an overly permissive Discretionary Access Control List (DACL) on
 Found under Modifiable Services. Several services are listed with GenericExecute rights, meaning the current user can start or stop them. In this lab, WeakSvc is shown with AllAccess in the Services Information listing.
 
 ![Modifiable services list showing GenericExecute rights](./images/vuln3-weak-service-permissions.png)
+<img width="2048" height="421" alt="vuln3-weak-service-permissions" src="https://github.com/user-attachments/assets/42a2a252-9040-44f5-9e12-d33a75ee3b4e" />
 
 **How to Exploit**
 
@@ -194,6 +201,7 @@ A service's configuration lives in the registry — the `ImagePath` value under 
 Found under the check for modifying a service's registry key. champuser has FullControl on the RegSvc registry key directly.
 
 ![champuser has FullControl on the RegSvc registry key](./images/vuln4-weak-registry-permissions.png)
+<img width="2048" height="134" alt="vuln4-weak-registry-permissions" src="https://github.com/user-attachments/assets/f8cb30b1-707f-40f0-9606-452e241c384a" />
 
 **How to Exploit**
 
@@ -220,6 +228,7 @@ Windows' DLL search order is the weakness, combined with a writable directory th
 Found under the check for write permissions in PATH folders. The folder `C:\Program Files\Common PATH` is writable by champuser, and this is also the folder DLLHijackSvc's binary runs from.
 
 ![Writable PATH folder used for DLL hijacking](./images/vuln5-dll-hijacking-path.png)
+<img width="2048" height="453" alt="vuln5-dll-hijacking-path" src="https://github.com/user-attachments/assets/d5da2162-63f7-4fff-adab-d811dc9fe66b" />
 
 **How to Exploit**
 
@@ -247,8 +256,12 @@ This elevates privileges by having a service that's registered and configured to
 Found under Services Information, in the same non-Microsoft services listing. MissingBinSvc points to a binary that doesn't exist, and champuser has AllAccess to the containing folder.
 
 ![Full services list with MissingBinSvc highlighted](./images/vuln6-services-list.png)
+<img width="2048" height="1152" alt="vuln6-services-list" src="https://github.com/user-attachments/assets/f4461972-59a4-4ca2-9a07-d72a8b056a08" />
+
 
 ![Close-up of the MissingBinSvc finding](./images/vuln6-missingbinsvc-detail.png)
+<img width="2048" height="164" alt="vuln6-missingbinsvc-detail" src="https://github.com/user-attachments/assets/fa3aa06d-a064-4ef3-8a87-63f3d4452d96" />
+
 
 **How to Exploit**
 
@@ -277,6 +290,8 @@ The weakness is a folder listed in the system-wide `%PATH%` environment variable
 Found under the same check as Vulnerability 5 (write permissions in PATH folders). The folder `C:\Program Files\Common PATH` is listed in the system PATH and is writable by champuser.
 
 ![Writable PATH folder listed in the DLL hijacking check](./images/vuln7-writable-path-directory.png)
+<img width="2048" height="259" alt="vuln7-writable-path-directory" src="https://github.com/user-attachments/assets/56390d4b-8785-4e32-86dc-f383f3810ab0" />
+
 
 **How to Exploit**
 
@@ -304,6 +319,8 @@ This vulnerability uses excessive write permissions on the system-wide Startup f
 Found under Autorun Applications. The Common Startup folder is writable by Everyone and Users, and a lab file (`SEC335_InstallElevated.bat`) is already present there.
 
 ![Common Startup folder writable by Everyone and Users](./images/vuln8-startup-folder-permissions.png)
+<img width="2048" height="1165" alt="vuln8-startup-folder-permissions" src="https://github.com/user-attachments/assets/5e9a3068-2709-44a3-9689-265f36e282b7" />
+
 
 **How to Exploit**
 
@@ -330,6 +347,7 @@ This happens from improper cleanup of automated deployment configuration files, 
 Found under Unattend Files. The file contains a plaintext administrator password.
 
 ![Plaintext administrator password inside Unattended.xml](./images/vuln9-unattend-credentials.png)
+<img width="2048" height="187" alt="vuln9-unattend-credentials" src="https://github.com/user-attachments/assets/1b324938-658d-4db4-9a79-1c1c15b3da88" />
 
 **How to Exploit**
 
@@ -355,8 +373,10 @@ Task Scheduler stores each task's action and its run-as context separately from 
 The Scheduled Applications check itself found no writable task targets directly, but the actual vulnerability shows up right after: the Tasks folders (`C:\Windows\Tasks` and `C:\Windows\System32\Tasks`) are writable by Authenticated Users.
 
 ![Scheduled Applications check](./images/vuln10-scheduled-tasks-check.png)
+<img width="2048" height="122" alt="vuln10-scheduled-tasks-check" src="https://github.com/user-attachments/assets/20628413-0a5e-45f7-8cfe-564ae66b975c" />
 
 ![Tasks folders writable by Authenticated Users](./images/vuln10-tasks-folder-permissions.png)
+<img width="1258" height="177" alt="vuln10-tasks-folder-permissions" src="https://github.com/user-attachments/assets/9b417fd8-60ad-4941-94dc-48b6d80a51fb" />
 
 **How to Exploit**
 

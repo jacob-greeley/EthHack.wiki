@@ -361,12 +361,20 @@ Its similar to regsvr32 in the sense that it allows for the ability to run malwa
 
 ## Detection
 
-As seen below I set up and configured Sysmon to use the XML configuration file from SwiftOnSecurity as a default configuration on what to log
+As seen below I set up and configured [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) to use the XML configuration file from SwiftOnSecurity as a default configuration on what to log
+
+**Command ran:** while inside of the [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon) folder that I downloaded from their website I put [SwiftOnSecurity](https://github.com/SwiftOnSecurity/sysmon-config) .xml file inside of that folder and than ran
+
+.\sysmon.exe -i sysmonconfig-export.xml
+
+This set up the configuration using SwiftOnSecurity's configuration file.
+
 
 <img width="1025" height="451" alt="image" src="https://github.com/user-attachments/assets/ec444cfd-f030-48c0-aafd-d5f3075103b0" />
 
 
-Below is 5  LOLBins that I executed and detected through  Event Viewer through Sysmon
+
+Below is 5  LOLBins that I executed and detected through Event Viewer using Sysmon
 
 
 **Command ran:** cmd.exe /C "wmic path win32_logicaldisk get caption,filesystem,freespace,size,volumename" 

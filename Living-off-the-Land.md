@@ -413,7 +413,10 @@ It keeps your systems safe from hackers but the downside is that administrators 
 
 I would first monitor the ones that make no real sense to be running on a daily basis, like certutil or netstat, I would rather my system flag these one off commands and then I allow these commands to be run for one off needs, this would most likely force hackers to want to use a select number of less monitored but still monitored LOLBins like powershell.exe, where then if the binary was used in an unfamiliar way it would get flagged for administrators to look at and investigate further..
 
-##
+## Notes
+
 Below are my notes that I took while doing this lab, it includes LOLBin Identifications, the Discovery and Reconnaissance, and Detection, as well as the full report, it is a little messy but that is what I did before formatting it to github, I am thinking of better solutions but for now this is what I did.
  
-[Notes.pdf](https://github.com/user-attachments/files/32209016/Notes.pdf)
+[Notes.pdf](https://github.com/user-attachments/files/32209548/Notes.pdf)
+
+

@@ -67,9 +67,10 @@ From what I have gathered it is based on the survivalist concept of relying enti
 **MITRE ATT&CK ID and Technique Name:** T1082 System Information DIscovery
 
 **Photo Evidence:**
+
 <img width="1246" height="1088" alt="image" src="https://github.com/user-attachments/assets/cd63a0f2-ae65-4fa0-a15a-747cb74cab1e" />
 
-What it reveals to a threat actor: Systeminfo reveals a bunch of host configuration data and even security vulnerabilities that a hacker could use. They would use this information to map out the system, it would show the exact OS version and build, bios version, total ram, system architecture,hostname, along with what the network or domain infrastructure looks like.
+**What it reveals to a threat actor:** Systeminfo reveals a bunch of host configuration data and even security vulnerabilities that a hacker could use. They would use this information to map out the system, it would show the exact OS version and build, bios version, total ram, system architecture,hostname, along with what the network or domain infrastructure looks like.
 
 
 
@@ -84,11 +85,12 @@ What it reveals to a threat actor: Systeminfo reveals a bunch of host configurat
 **MITRE ATT&CK ID and Technique Name:** T1057 Process Discovery, T1007 System Service Discovery
 
 **Photo Evidence:**
+
 <img width="1234" height="886" alt="image" src="https://github.com/user-attachments/assets/e4c54e3e-7522-490d-a98b-fffb0200bcc2" />
 
 
-What it reveals to a threat actor: Using tasklist /v provides the hacker with real time visibility into every running process which user is running it and active window titles. It allows them to see what the security software is, like windows defender or another one. It shows which account owns each process, it also shows which applications are open from the Window Title column, and potentially exploitable and vulnerable third party apps.
-My Notes: The /v stands for verbose.
+**What it reveals to a threat actor:** Using tasklist /v provides the hacker with real time visibility into every running process which user is running it and active window titles. It allows them to see what the security software is, like windows defender or another one. It shows which account owns each process, it also shows which applications are open from the Window Title column, and potentially exploitable and vulnerable third party apps.
+**My Notes:** The /v stands for verbose.
 
 
 
@@ -106,6 +108,7 @@ My Notes: The /v stands for verbose.
 **MITRE ATT&CK ID and Technique Name:** T1033 System Owner/User Discovery
 
 **Photo Evidence:**
+
 <img width="649" height="374" alt="image" src="https://github.com/user-attachments/assets/f4515dfd-14fe-49cf-a027-507c12d9e98f" />
 
 **What it reveals to a threat actor:** This is one of the most basic that a hacker could run but it is important nonetheless, it allows them to see what their current permissions and identity is on the machine. It shows the current domain/computer name and user name, like what we saw in the previous lab with desktop-64la2ve\champuser compared to NT AUTHORITY\SYSTEM, this would allow the hacker to plan the next steps, like if they need to get elevated privileges or if they already have elevated privileges.
@@ -142,6 +145,7 @@ My Notes: The /v stands for verbose.
 **MITRE ATT&CK ID and Technique Name:** T1049 System Network Connections Discovery
 
 **Photo Evidence:**
+
 <img width="1139" height="1386" alt="image" src="https://github.com/user-attachments/assets/32bbe46a-9c74-46d4-b1ec-64ef5af197b4" />
 
 **What it reveals to a threat actor:** This one is very powerful for hackers, it shows every active network connection, listening port, and the PID that is on the machine. It tells them exactly who the machine is talking to, what services are exposed to the outside world and potentially how to move deeper into the network.
@@ -157,6 +161,7 @@ My Notes: The /v stands for verbose.
 **MITRE ATT&CK ID and Technique Name:** T1018 Remote System Discovery
 
 **Photo Evidence:**
+
 <img width="1151" height="655" alt="image" src="https://github.com/user-attachments/assets/71660126-080c-408f-9d69-7af2992db530" />
 
 **What it reveals to a threat actor:** This command allows hackers to verify host availability and test network connectivity while keeping their footprint as small as possible, instead of a normal ping command the -n 1 flag forces the system to send only one packet, the hacker can use a interesting IP from netstat -ano and can send a single packet to see if it is a live target, this is a good way for lateral movement. If the hacker wants to verify that the machine has direct unrestricted access to the internet they could ping 8.8.8.8 which is googles public dns server.
@@ -188,6 +193,7 @@ My Notes: The /v stands for verbose.
 
 
 **Photo Evidence:**
+
 <img width="1267" height="775" alt="image" src="https://github.com/user-attachments/assets/7b9af6d1-1e30-4f8d-8111-2c642d6e1071" />
 
 **What it reveals to a threat actor:** This reveals every user account that holds administrative privileges within an Active Directory network. It basically creates a hit list of who the attacker should be targeting. While this command did not provide that information on this machine because it was not associated with a Domain it still informed us that the computer is in the WORKGROUP. Running instead “net localgroup administrators” on a machine that is not on a domain will show all administrator accounts on the machine.
@@ -205,6 +211,7 @@ My Notes: The /v stands for verbose.
 **MITRE ATT&CK ID and Technique Name:** T1016 System Network Configuration
 
 **Photo Evidence:**
+
 <img width="1232" height="414" alt="image" src="https://github.com/user-attachments/assets/5d2a24f8-37e2-4a7a-87c3-b0971ca48879" />
 
 **What it reveals to a threat actor:** Running “Curl ip-api.com/json/”  command from a hackers perspective would allow them to find the external IP and geolocation. ip-api.com is a free IP geolocation service and querying it outputs a JSON block containing the compromised systems public data. The biggest issue I found for hackers is running a curl request that hits a public IP gets flags by automatically security tools. 
@@ -223,6 +230,7 @@ My Notes: The /v stands for verbose.
 **MITRE ATT&CK ID and Technique Name:** T1016 System Network Configuration
 
 **Photo Evidence:**
+
 <img width="1242" height="886" alt="image" src="https://github.com/user-attachments/assets/bc303837-0e47-4cc3-9486-14b950e9767f" />
 
 **What it reveals to a threat actor:** If a hacker used this command it would provide them with so much information about the machine's network environment, like the internal IP address and the subnet mask, this would allow them to find other machines by pinging other computers that might have a neighboring IP. It also tells you the DNS, and DHCP server, this is like the big jewels of the network if a hacker targets those they could gain access to even more machines.
@@ -267,6 +275,7 @@ Powershell relies on Script Block Logging where every single command, string, or
 **MITRE ATT&CK ID and Technique Name:** T1003.001 OS Credential Dumping: LSASS Memory, T1218.011 
 
 **Photo Evidence:**
+
 <img width="1286" height="1202" alt="image" src="https://github.com/user-attachments/assets/ea1b43f9-3e90-4075-ac5b-f7000457d384" />
 
 
@@ -312,6 +321,8 @@ Powershell relies on Script Block Logging where every single command, string, or
 **MITRE ATT&CK ID and Technique Name:** T1059.001 Command and scripting Interpreter: Powershell, T1564.003 Hide Artifacts Hidden Window
 
 **Photo Evidence:**
+
+<img width="1458" height="500" alt="image" src="https://github.com/user-attachments/assets/041a2c81-b2cd-4583-80ed-2a467594d7fb" />
 
 
 **How it evades detection:**  Powershell is native to windows and because of that it is obviously used by administrators and often exempted or under monitored in smaller environments, so its presence in process logs rarely raises suspicion by itself. The -windowstyle Hidden flag is an interesting flag I found that suppresses the console windows which means a logged on user sees no visual indication that anything ran, this gets pass detection that relies on human noticing unusual activity on the desktop. It does not reveal too much to the threat actor other than but it does allow them to run malicious scripts.

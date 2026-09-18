@@ -4,3 +4,5 @@
 
 
 **[Week 3 - Living off the Land](Living-off-the-Land)**
+
+**[Week 4 - Data Staging and Exfiltration](Data Staging and Exfiltration)**

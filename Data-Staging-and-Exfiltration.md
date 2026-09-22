@@ -27,6 +27,12 @@ Document each technique with screenshots and explain its value to an attacker
 | 11 | SMB sessions | `net use` |
 | 12 | System information | `systeminfo` |
 
+Here is the script with all the commands in it
+
+[12 Enumeration Commands Script](https://github.com/jacob-greeley/EthHack/blob/main/enum12.ps1)
+
+**Note it was updated to include the five extra commands plus the commands to archive them**
+
 Here are the output files for each command:
 
 [Output Files](https://github.com/jacob-greeley/EthHack/tree/main/OutputsForCommands)

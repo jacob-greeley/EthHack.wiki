@@ -107,6 +107,7 @@ Here are the output files for each command:
 7za.exe a -tzip $OutFolder\output_7za.zip $OutFolder\*.txt
 ```
 **Photo Proof:** 
+
 <img width="599" height="290" alt="image" src="https://github.com/user-attachments/assets/87ccd33b-6cb7-4144-8953-257b2cfc1fc1" />
 
 

@@ -208,3 +208,21 @@ Makecab produced the smallest file, coming in at 37 KB. Tar was only 38 KB, then
 Honestly, for command line I found Compress-Archive to be the easiest because it was built in. Tar was fairly simple too but had a few options that I had to get right. 7zip was a hassle because I had to download it from the internet, and makecab was the hardest to use because it isn't made for a bunch of files, so it takes more work to get the same result.
 
 # Task 4
+
+Video of Non-Standard Exfiltration Methods:
+
+
+https://github.com/user-attachments/assets/ba84befd-ff29-4e53-a15b-cba760257fee
+
+I highly recommend you check Out [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) They were very helpful in this process.
+
+Here is the Links to the listeners and commands for ICMP and HTTP:
+
+[ICMP Listener](https://github.com/jacob-greeley/EthHack/blob/main/ICMPListener.py)
+
+[ICMP Command for Windows](https://github.com/jacob-greeley/EthHack/blob/main/ICMPfromatomicredteam.ps1)
+
+[HTTP Listener](https://github.com/jacob-greeley/EthHack/blob/main/HttpListener.py)
+
+[HTTP Commands for Windows](https://github.com/jacob-greeley/EthHack/blob/main/HttpListener.py)
+

@@ -175,6 +175,7 @@ Shows the download of each archive
 ---
 
 **3. Photo Proof:** 
+
 <img width="404" height="103" alt="image" src="https://github.com/user-attachments/assets/04870c37-94ef-4618-948a-0cc43a3ae72b" />
 
 Shows the output of ls -la that all files transferred with correct sizes

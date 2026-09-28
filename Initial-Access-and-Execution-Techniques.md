@@ -30,11 +30,34 @@ exploit -j
 ```
 
 Video:
-Video-Place-Holder
+
+https://github.com/user-attachments/assets/1b89bbce-91ec-4947-adc9-0371facc45c3
+
+how this macro achieves code execution
+
+The AutoOpen name first tells Microsoft Word to run the macro when a document is open, when the macro runs it then downloads RAT.exe from the kali machine, and saves it to the document folder and then launches the RAT.exe file.
+
+MITRE ATT&CK technique ID:
+
+It has multiple!
+
+T1566.001 -- Phishing: Spearphishing Attachment (the malicious Word doc as the delivery method)
+
+T1204.002 -- User Execution: Malicious File (when the user opens the doc)
+
+T1059.005 -- Command and Scripting Interpreter: Visual Basic ( The VBA maco itself is the code being executed
+
+T1105 -- Ingress Tool Transfer ( downloading RAT.exe from the remote IP)
+
 
 ### Questions
 
 **Why is the "AutoOpen" macro name significant?**
 
+It tells Microsoft Word to run the code automatically the moment a document is opened, without having the need for any manual clicks or keyboard shortcuts
 
 **What defensive measures can organizations implement to block macro-based attacks?**
+
+The best way that I found is to set up organization wide group policies to disable all macros automatically across office applications and only allowing execution when it is strictly required
+
+## Task 2

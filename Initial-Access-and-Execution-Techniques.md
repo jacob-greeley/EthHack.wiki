@@ -78,10 +78,24 @@ set LPORT 8009
 exploit -j
 
 ```
+
 Video:
 
 https://github.com/user-attachments/assets/bb568840-ef6f-4fdb-8b88-a2202586ff5e
 
+how this technique achieves persistence and evasion: 
+
+It does not have any persistence by itself, when the victim closes it or reboots it, the session is gone, the attacker would need to set up something extra to relaunch it automatically, like putting it in the startup folder, like what I did in a previous lab. For evasion, it scrambles to malicious code so antivirus cant recognize it by sight, it pretends to be PuTTy by using its name, it is a legitimate program with bad code stitched in, it stays hidden by acting like a normal app.
+
+the MITRE ATT&CK technique ID:
+
+T1027 -- Obfuscated Files or Information (The payload encoding, using Shikata Ga Nai)
+
+T1027.009 -- Embedded Payloads (payload that is injected into a legit binary)
+
+T1204.002 -- User Execution: Malicious File (Victim runs the trojanized exe)
+
+T1036 -- Masquerading (renaming the payload to putty.exe to appear as the real tool)
 
 More info:
 
@@ -91,7 +105,18 @@ https://www.offsec.com/metasploit-unleashed/backdooring-exe-files/
 
 **Why is it difficult for antivirus software to detect backdoored executables? **
 
+Normal Antivirus looks at a list of know bad files, A new backdoor is not on that list yet so it walks right by, and if you were to change even a tiny bit of the file it would look like a completely new software. The malicious part is hidden inside a read program, the backdoored app is mostly real, and legitimate software that works as intended but with a small malicious piece tucked in.
+ 
 **How could an attacker distribute a backdoored executable at scale?**
+
+I think the easiest way is to publish the backdoored executable to a website, that is free to download, this would work for the desperate, who do not want to pay money for the real thing. The other way is send the file through email in hopes that a majority will fall for and download it.
 
 **What is the risk of using unsigned or unverified software from third-party sources?**
 
+It could contain a trojan or other malware which could infect your machine or the network that you are on, it has a strong potential to steal data.
+
+### Image for fun
+
+<img width="776" height="350" alt="image" src="https://github.com/user-attachments/assets/a5fce853-2187-4836-9b65-8c726183dc4c" />
+
+I decided to run the malicious Putty.exe file through virustotal.com to see if it would see the backdoor trojan, it did! Good Job Virus Total!!

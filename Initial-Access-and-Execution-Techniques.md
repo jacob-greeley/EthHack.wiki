@@ -78,7 +78,20 @@ set LPORT 8009
 exploit -j
 
 ```
+Video:
+
+https://github.com/user-attachments/assets/bb568840-ef6f-4fdb-8b88-a2202586ff5e
+
 
 More info:
 
 https://www.offsec.com/metasploit-unleashed/backdooring-exe-files/
+
+### Questions
+
+**Why is it difficult for antivirus software to detect backdoored executables? **
+
+**How could an attacker distribute a backdoored executable at scale?**
+
+**What is the risk of using unsigned or unverified software from third-party sources?**
+

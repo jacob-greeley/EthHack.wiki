@@ -271,4 +271,22 @@ Video Of screenshare module:
 
 https://github.com/user-attachments/assets/1e5e1e3f-b585-4592-938f-d6e2e251a1b6
 
+### Questions 
+
+**Why would you use reverse_https instead of reverse_tcp? **
+
+You would use it to blend in and to encrypt traffic, and most of the time bypasses firewalls
+
+**Why is using a non-default port important for operational security? **
+
+It stops easy targets, most times hackers will use automated tools that only check standard ports like 22 for SSH changing the port to a random one hides this, but a smart hacker can still carefully search the who system.
+
+**Which of the 9 enumeration commands revealed the most valuable information for lateral movement and why? **
+
+I would say "net localgroup administrators" is the best for lateral movement, if it reveals a domain account with local admin, this is perfect for lateral movement
+
+**How does the getuid output confirm the stolen credential attack was successful?**
+
+It tells you what the meterpreter sessions is currently running as, so if it runs as NT SYSTEM/AUTHORITY it means it worked because I used a privileged account
+
 ## Task 4

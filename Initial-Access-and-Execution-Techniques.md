@@ -263,3 +263,8 @@ T1069.001 -- Permission Groups Discovery: Local Groups
 ***
 
 Video of all 9 commands being run:
+
+https://github.com/user-attachments/assets/e4fa9446-a921-4f6b-ac78-aa49b6c3a693
+
+Video Of screenshare module:
+

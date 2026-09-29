@@ -290,3 +290,42 @@ I would say "net localgroup administrators" is the best for lateral movement, if
 It tells you what the meterpreter sessions is currently running as, so if it runs as NT SYSTEM/AUTHORITY it means it worked because I used a privileged account
 
 ## Task 4
+
+Command:
+```
+xfreerdp3 /v:<ip-of-target> /u:<username /p:<password> /dynamic-resolution
+```
+
+Video of connection:
+
+https://github.com/user-attachments/assets/320bbf7d-d7af-462f-97b0-23f14da93e1b
+
+**How a hacker uses RDP**
+
+If a computer has RDP open to the internet a attacker can try login in from the outside, once they are inside, they can use a working username and password to jump from the first computer to other computers on the network
+
+**MITRE ATT&CK**
+
+T1021.001 -- Remote Services: Remote Desktop Protocol
+
+
+### Questions
+
+**How does an RDP session differ from a Meterpreter session in terms of attacker capabilities?**
+
+RDP session provides a visual, graphical desktop interface, while a meterpreter session provides a stealthy in memory command and control interface
+
+**Why is RDP a preferred method for attackers who want to interact with a graphical environment? **
+
+It is built into windows, so the hacker does not need to install anything extra on the machine to interact with the graphical enviroment
+
+
+**What network monitoring indicators would suggest unauthorized RDP access?**
+
+I would say abnormal traffic spike on TCP port 3389, connections that originate from unexpected external IP address or unfamiliar geographic locations, and high volumes of failed login attempts followed by a sudden successful connection.
+
+**How can organizations restrict RDP access to reduce the attack surface?**
+
+Closing port 3389 is a good start, having users connect through a secure VPN, zero trust network access, or a secure access service edge solution before reaching any internal RDP resources, and setting up network segmentation
+
+

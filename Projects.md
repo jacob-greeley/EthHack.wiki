@@ -8,3 +8,6 @@
 **[Week 4 - Data Staging and Exfiltration](Data-Staging-and-Exfiltration)**
 
 **[Week 5 - Initial Access and Execution Techniques](Initial-Access-and-Execution-Techniques)**
+
+
+**[Week 6 - First Campaign](First-Campaign)

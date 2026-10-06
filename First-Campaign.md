@@ -550,7 +550,7 @@ The ualapi.dll executables dropped in Temp, followed by net stop spooler and the
 
 **Analysis**
 
-Standard monitoring would likely have caught the noisier later stages but not the initial foothold or the C2 channel. Only 45 of the 437 attack-related events carried a Sysmon technique tag. The tagged ones were the getsystem service creation (T1031/T1050), the fodhelper UAC-bypass registry writes (T1042), and the Run-key and Startup-folder persistence (T1060/T1023). The Word → launcher.exe execution, the encoded PowerShell, the enumeration burst and the shadow-copy SAM theft were logged but untagged, so they would only alert through SIEM rules such as Sigma. The internal C2 traffic, the in-memory Meterpreter activity, the exfiltration of vsc_backup.zip and the Print Spooler ualapi.dll activity likely went unnoticed. Defender scanned launcher.exe six times and never blocked it.
+Standard monitoring would likely have caught the noisier later stages but not the initial foothold or the C2 channel. Only 45 of the 437 attack-related events carried a Sysmon technique tag. The tagged ones were the getsystem service creation (T1031/T1050), the fodhelper UAC-bypass registry writes (T1042), and the Run-key and Startup-folder persistence (T1060/T1023). The Word → launcher.exe execution, the encoded PowerShell, the enumeration burst and the shadow-copy SAM theft were logged but untagged, so they would only alert through SIEM rules such as Sigma. The internal C2 traffic, the in-memory Meterpreter activity, the exfiltration of vsc_backup.zip and the Print Spooler ualapi.dll activity likely went unnoticed. Defender scanned launcher.exe five times and never blocked it.
 
 ## 3. Recommendations
 

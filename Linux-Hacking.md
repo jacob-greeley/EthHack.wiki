@@ -1,4 +1,53 @@
-  
+ **Enumeration:**
+
+
+<img width="559" height="326" alt="image" src="https://github.com/user-attachments/assets/73bbafcc-4d0f-4477-96e5-9c707534e83b" />
+
+### Screenshot 1: Initial access and sudo rights
+**What I did:** I logged in to ws-09 over SSH from Kali as `bthomas` (`ssh -p 10009 bthomas@192.168.3.205`), then ran `id; sudo -l` to check my user context and sudo permissions.
+**What the screenshot shows:** `id` shows I am `uid=1004(bthomas)`, a member of the `lab` group (1011). `sudo -l` shows bthomas can run `(ALL) NOPASSWD: /usr/bin/find /opt/lab/tools/*`. The rule ends in a wildcard, so extra arguments can be added to `find`, which leads to **V2**.
+
+
+
+<img width="706" height="310" alt="image" src="https://github.com/user-attachments/assets/a29e0fcf-a7f3-40b5-9eb8-d7ac6d4a65d0" />
+
+### Screenshot 2: Automated enumeration with LinPEAS
+**What I did:** I downloaded LinPEAS from the PEASS-ng GitHub releases and piped it straight into the shell (`curl -sL .../linpeas.sh | sh`) to scan for privilege-escalation paths automatically.
+**What the screenshot shows:** LinPEAS starting up on ws-09 as bthomas. I then confirmed its findings with the manual commands below.
+
+
+<img width="521" height="314" alt="image" src="https://github.com/user-attachments/assets/d4fbb65c-6e5d-4fbb-b748-2fe2825096cc" />
+
+
+<img width="645" height="363" alt="image" src="https://github.com/user-attachments/assets/6b464c34-5fd9-4c0f-9eff-70b3a69dd052" />
+
+
+
+<img width="378" height="383" alt="image" src="https://github.com/user-attachments/assets/db3a44ab-7a11-4e08-bb28-7b611df41b0b" />
+
+
+### Screenshots 3–5: Manual enumeration
+**What I did:** I checked each common privilege-escalation path by hand:
+
+| Command | Purpose |
+|---|---|
+| `find / -perm -4000 -type f 2>/dev/null` | SUID binaries |
+| `ls -la /etc/cron.d/ /etc/crontab` and `grep -R "" /etc/cron.d/` | Scheduled root jobs |
+| `find /opt /usr/local /etc -writable -type f 2>/dev/null` | Files bthomas can modify |
+| `cat /etc/profile.d/*.sh` | Login-shell environment and PATH |
+
+**What the screenshots show:**
+- **SUID (3):** Apart from the standard system binaries, `/opt/lab/bin/python3` is SUID root, which leads to **V7**.
+- **Cron (4):** Three non-standard jobs run as root every 5 minutes:
+  - `lab-backup` runs `/opt/lab/bin/backup.sh` (**V1**)
+  - `lab-rotate` runs `/opt/lab/scripts/rotate.sh` (**V3**)
+  - `lab-agent` runs `/opt/lab/bin/agent` (**V4**)
+- **Writable files (5):** `/opt/lab/bin/backup.sh` and `/opt/lab/scripts/rotate.sh` are both writable by bthomas, which confirms V1 and V3.
+- **Login scripts (5):** `/etc/profile.d/` is where I checked how login shells build PATH, which leads to **V5**.
+
+**Vectors:**
+
+
 `V1`  
 
 

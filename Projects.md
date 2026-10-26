@@ -13,3 +13,5 @@
 **[Week 6 - First Campaign](First-Campaign)**
 
 [Week 7 - Linux Hacking](Linux-Hacking)
+
+[Week 8 - Linux Enumeration](Linux-Enumeration)

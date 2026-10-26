@@ -6,7 +6,7 @@
 ### The following 12 commands are the baseline for linux enumeration
 
 
-**Command:**
+**Command:** 1
 
 ```
 
@@ -21,7 +21,7 @@
 
 ***
 
-**Command:**
+**Command:** 2
 
 ```
 
@@ -35,7 +35,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 3
 
 ```
 
@@ -49,7 +49,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 4
 
 ```
 
@@ -63,7 +63,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 5
 
 ```
 
@@ -77,7 +77,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 6
 
 ```
 
@@ -91,7 +91,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 7
 
 ```
 
@@ -105,7 +105,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 8
 
 ```
 
@@ -119,7 +119,7 @@
 **MITRE ATT&CK:**
 
 ***
-**Command:**
+**Command:** 9
 
 ```
 
@@ -133,3 +133,49 @@
 **MITRE ATT&CK:**
 
 ***
+**Command:** 10
+
+```
+
+
+```
+
+**Screenshot:**
+
+**What the Output Reveals to an Attacker:**
+
+**MITRE ATT&CK:**
+
+***
+**Command:** 11
+
+```
+
+
+```
+
+**Screenshot:**
+
+**What the Output Reveals to an Attacker:**
+
+**MITRE ATT&CK:**
+
+***
+**Command:** 12
+
+```
+
+
+```
+
+**Screenshot:**
+
+**What the Output Reveals to an Attacker:**
+
+**MITRE ATT&CK:**
+
+***
+
+
+
+

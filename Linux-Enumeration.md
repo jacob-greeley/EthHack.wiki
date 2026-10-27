@@ -980,3 +980,39 @@ Make sure whatever the directory after -C already exists, this is where the deco
 ```
 tar -xzf enumeration.tar.gz -C enumdecompressed/
 ```
+
+## Now I will show the commmands to compress with  gzip zip 7z
+
+**gzip**
+
+```
+gzip -k *.txt
+
+```
+**Note**
+I would not recommend using gzip because as you will see in the following screen shot it does not compress all the files into one but creates a seperate one for each. I would recommend using the previous tar -czf enumeration.tar.gz *.txt it works better from my testing.
+
+**Screenshot**
+
+<img width="1049" height="264" alt="image" src="https://github.com/user-attachments/assets/07fbf187-e969-4285-9188-9e4076e38722" />
+
+**zip**
+
+```
+zip enumeration.zip *.txt
+```
+**Screenshot**
+
+<img width="473" height="434" alt="image" src="https://github.com/user-attachments/assets/b8d2beca-5f4b-40ea-a951-ff7fd604ab2e" />
+
+
+**7z**
+
+```
+7z a enumeration.7z *.txt
+```
+
+**Screenshot**
+
+<img width="889" height="227" alt="image" src="https://github.com/user-attachments/assets/ed58a825-cf1d-47a6-92b8-8d3709b26c05" />
+

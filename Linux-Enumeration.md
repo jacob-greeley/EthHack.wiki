@@ -303,6 +303,10 @@ T1082 (System Information Discovery)
 
 **Script**
 
+The following script Can be accessed here:
+
+[Linux Enumeration 1}(linuxenum1.sh)
+
 ### Real threat actors enumerating a Linux host go further than the 12 commands above, the following commands go further, hunting for escalation paths, stolen credentials, persistence mechanisms, and defenses that are in the way. 
 
 **Command:** 13 Sudo privileges granted to the current account, including NOPASSWD entries

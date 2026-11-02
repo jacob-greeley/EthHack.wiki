@@ -15,3 +15,5 @@
 [Week 7 - Linux Hacking](Linux-Hacking)
 
 [Week 8 - Linux Enumeration](Linux-Enumeration)
+
+[Week 9 - Initial Linux Access](Linux-Access)

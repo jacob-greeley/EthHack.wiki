@@ -3,7 +3,7 @@
 
 ## Task 1
 
-<img width="181" height="78" alt="image" src="https://github.com/user-attachments/assets/d1d7a228-5ca0-4254-b4ca-a79eb38a25e3" />
+<img width="362" height="156" alt="image" src="https://github.com/user-attachments/assets/d1d7a228-5ca0-4254-b4ca-a79eb38a25e3" />
 
 This shows that I successfully created and set up a metaspolit session through running the hostname command
 

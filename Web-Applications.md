@@ -21,8 +21,28 @@ I will be looking through every feature that the website has to offer
 
 The main page before user logon, features 5 different hyperlinks, Customer Login/Login, New Connection/Register,Bill Lookup, Quick Check, Staff Login/Staff
 
-****
+**Customer Login/Login**
 
+Clicking on Customer Login/Login hyper links takes the user to /login, this has two input fields for Username/Password a checkbox for "Remember me" a Login button and a "Forgot your password?" hyperlink
+
+Looking at burpsuite I am able to learn the Server runs on Apache/2.4.67, What the  Cross-Site Request Forgery token is from a GET request, that should not be there. Two links under styles "/css/app.css" and "/css/common.css". Under Scripts section I saw "/js/app.js". I also saw the input fields for username and password, there was nothing else that I found that stuck out.
+
+<img width="562" height="139" alt="image" src="https://github.com/user-attachments/assets/42b95071-7286-465c-8a6b-c857101175c6" />
+
+<img width="392" height="62" alt="image" src="https://github.com/user-attachments/assets/0dd1f134-e307-45ff-b5a5-e0df5ed8d8bd" />
+
+<img width="527" height="105" alt="image" src="https://github.com/user-attachments/assets/f6174037-2088-415d-b325-db2ee3c60f3e" />
+
+<img width="427" height="86" alt="image" src="https://github.com/user-attachments/assets/d07fd216-443b-4201-a580-a68c497fed0d" />
+
+<img width="534" height="138" alt="image" src="https://github.com/user-attachments/assets/8b62d8ff-5d04-4e2c-99c6-eeeca87ddd51" />
+
+<img width="522" height="121" alt="image" src="https://github.com/user-attachments/assets/47348f58-c30d-4fd2-939f-372fdbf6b4e4" />
+
+
+When attempted a random username and password to see what the response gave I was able to find that it just spits you back to the login screen without a lot of useful information given that I was able to find.
+
+On the /password/reset page after clicking "Forgot your Password?" there is one field to enter a email address and one clickable button to send password reset link, on burpsuite i found /password/email as
 ****
 
 ****

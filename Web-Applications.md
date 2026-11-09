@@ -68,9 +68,12 @@ The website uses Laravel (PHP), which uses Symfony components.
 
 I also found APP_KEY Laravel uses this key to encrypt and sign its cookies
 
+From BurpSuite I did not find anything extra worth noting
 
+**New Connection/Register**
 
-****
+**Bill Lookup**
 
-****
+**Quick Check**
 
+** Staff Login/Staff**

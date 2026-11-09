@@ -42,7 +42,23 @@ Looking at burpsuite I am able to learn the Server runs on Apache/2.4.67, What t
 
 When attempted a random username and password to see what the response gave I was able to find that it just spits you back to the login screen without a lot of useful information given that I was able to find.
 
-On the /password/reset page after clicking "Forgot your Password?" there is one field to enter a email address and one clickable button to send password reset link, on burpsuite i found /password/email as
+On the /password/reset page after clicking "Forgot your Password?" there is one field to enter a email address and one clickable button to send password reset link, on burpsuite I found "/password/email" for when the user input the email, and clicks send password reset link, it sends the a POST request to "/password/email".
+
+<img width="430" height="95" alt="image" src="https://github.com/user-attachments/assets/422e2965-e59e-4df2-9300-1de57fcffbe3" />
+
+When typing /password/email into the search bar it will send a GET request not a POST, the server should throw a invalid response.
+
+<img width="1440" height="813" alt="image" src="https://github.com/user-attachments/assets/fb9decde-b524-4185-b3e3-d6811f44c4e1" />
+
+I get thrown the error above. This is similar to what I expected, but I though it would say that the page is invalid. Because I used the wrong method, it gave me debug mode response because debug mode is on it showed me the servers code, file paths, and setup. Normally in a production environment debug mode should be off. On the left side it shows the stack trace, where i can see everything that happened before it crashed.
+
+<img width="423" height="95" alt="image" src="https://github.com/user-attachments/assets/4f165993-e9d1-4744-b483-42b548f33534" />
+
+I found the DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+
+
+
+
 ****
 
 ****

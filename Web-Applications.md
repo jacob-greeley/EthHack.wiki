@@ -70,6 +70,16 @@ I also found APP_KEY Laravel uses this key to encrypt and sign its cookies
 
 From BurpSuite I did not find anything extra worth noting
 
+I wanted to check out "/css/" to see what it gave
+
+<img width="1101" height="524" alt="image" src="https://github.com/user-attachments/assets/0d0de54d-e75a-4f80-9ad3-4ef54d8c6d1d" />
+
+It took me to a index of /css where i could see app.css, common.css, and style.css I did not find anything valuable by clicking on these.
+
+On Burb i did not find anything useful, but I will probably come back to this later.
+
+
+
 **New Connection/Register**
 
 Clicking New Connection/Register takes you to "/register" from here you can see a form with a Name, E-Mail Address, Connection Id, Address, Password, Confirm Password Fields, and a Register button.
@@ -94,9 +104,26 @@ Clicking Bill Lookup takes you to /lookup with one form field that states it req
 
 On Burp i did not find anything worth noting.
 
-After entering a 10 digit code
+After entering a random 10 digit code did not give a lot of information but when i typed 4100237811 the example the website gives it shows a lot of querys for that bill.
+
+<img width="1137" height="650" alt="image" src="https://github.com/user-attachments/assets/28f91398-0f69-480b-9ec2-d989c055936f" />
+<img width="341" height="39" alt="image" src="https://github.com/user-attachments/assets/b57aa0d5-4b7f-4db0-bbb4-478a0a68bf9f" />
+
+I did not find anything more on burp.
 
 
 **Quick Check**
+
+Clicking Quick Check takes you to "/quick/check" where it has one field to enter a 10 digit connection ID for new customers to see if their connection ID is already registered in the system before creating a account.
+
+<img width="1384" height="464" alt="image" src="https://github.com/user-attachments/assets/c91bbc8e-c54a-41e6-b52c-ae841ec523d0" />
+
+On burp I did not find anything new worth noting.
+
+When typing a random 10 digits I got a response back saying it exists in the system
+
+<img width="1239" height="597" alt="image" src="https://github.com/user-attachments/assets/04765b67-e9b0-44bd-8528-00006faf3879" />
+
+On Burp I did not find anything worth noting.
 
 ** Staff Login/Staff**

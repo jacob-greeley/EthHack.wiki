@@ -127,3 +127,30 @@ When typing a random 10 digits I got a response back saying it exists in the sys
 On Burp I did not find anything worth noting.
 
 ** Staff Login/Staff**
+
+After clicking Staff Login/Staff it takes you to /admin/login It appears to be similar to the regular login form, with E-Mail/Password Boxes and a remember me check box, with a login button and a forgot your password hyperlink as well. The only visible change is the admin login header.
+
+<img width="870" height="329" alt="image" src="https://github.com/user-attachments/assets/522a09b4-0e92-4f88-b488-7d32565345d1" />
+
+From Burp suite I noticed nothing new worth noting.
+
+I tried changing directories from /admin/login to /admin to see what it did, it redirected to /login 
+
+<img width="446" height="141" alt="image" src="https://github.com/user-attachments/assets/cfe592a1-7e93-46a4-a5df-b599fd10329e" />
+
+clicking "Forgot your password" Takes you to the same page /password/reset as normal users.
+
+### As a logged in user
+
+After logging in we are brought to "/home" where we see Bill Lookup, Quick Check, My Dashboard, My Account, and Upload Documents. "/home" is the main dashboard I will talk about the findings later on.
+
+**Bill Lookup**
+
+**Quick Check**
+
+**My Dashboard**
+
+**My Account**
+
+**Upload Documents**
+

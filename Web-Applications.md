@@ -72,7 +72,30 @@ From BurpSuite I did not find anything extra worth noting
 
 **New Connection/Register**
 
+Clicking New Connection/Register takes you to "/register" from here you can see a form with a Name, E-Mail Address, Connection Id, Address, Password, Confirm Password Fields, and a Register button.
+
+<img width="1429" height="752" alt="image" src="https://github.com/user-attachments/assets/968e5e49-f097-4ed9-a073-bd6d0d7e52fd" />
+
+On burp I found the following:
+
+I found the server sets a session cookie called electra_session, which identifies whoever is logged in, so stealing it lets an attacker act as that user.
+
+<img width="533" height="86" alt="image" src="https://github.com/user-attachments/assets/a147f083-e118-49ad-a0d7-2f434c74ee6a" />
+
+I found the page includes a CSRF token in a <meta name="csrf-token"> tag (the same value as the form’s hidden _token), which the app is supposed to check so other websites can’t send requests on a user’s behalf.
+
+<img width="390" height="81" alt="image" src="https://github.com/user-attachments/assets/6698a1b3-dee9-4830-b364-dd16ab8ff960" />
+
+I did not find anything else worth noting.
+
 **Bill Lookup**
+
+Clicking Bill Lookup takes you to /lookup with one form field that states it requires the 10 digit connection ID. 
+
+On Burp i did not find anything worth noting.
+
+After entering a 10 digit code
+
 
 **Quick Check**
 

@@ -56,6 +56,17 @@ I get thrown the error above. This is similar to what I expected, but I though i
 
 I found the DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
 
+<img width="625" height="169" alt="image" src="https://github.com/user-attachments/assets/a0caa390-5a3a-49a7-a55f-a98a079d8441" />
+
+I found /var/www/electra/public this is the web root, the folder the website is served from.
+
+<img width="796" height="65" alt="image" src="https://github.com/user-attachments/assets/b6cc6ec7-4f9e-4003-92a6-3044080d0dd6" />
+
+The website uses Laravel (PHP), which uses Symfony components.
+
+<img width="634" height="45" alt="image" src="https://github.com/user-attachments/assets/ac08bf66-66b7-4cc9-93f2-c1cfbf8d88f3" />
+
+I also found APP_KEY Laravel uses this key to encrypt and sign its cookies
 
 
 

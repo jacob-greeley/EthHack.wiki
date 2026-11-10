@@ -355,3 +355,92 @@ Going to `/uploads` shows an "Index of /uploads" page, similar to `/css/`. Anyon
 - **Broken payment flow:** Pay Now is a plain link to `/home/pay` that never sends the selected payment method, and it redirects the customer to `/admin` → `/login`.
 
 ## Task 3: Recon / Information Disclosure
+
+I will look for /robots.txt, /install-notes.txt, and /nonexistent-page, If I did not already look at /uploads/ I would look there
+
+### `/robots.txt`
+
+When going to `/robot.txt` I am met with the following:
+
+<img width="713" height="239" alt="image" src="https://github.com/user-attachments/assets/8f9e0244-c9d4-4b98-a3f6-385e664d2a33" />
+
+a /robots.txt is for web crawlers and search bots, the first line `User-agent: *` means all bots, then the disallow tells the bot what it strictly can not access.
+
+### `backup`
+
+<img width="872" height="439" alt="image" src="https://github.com/user-attachments/assets/665e80e4-29cb-46a3-a0c0-d88ba3279097" />
+
+`/backup` could not be found.
+
+### `install-notes.txt`
+
+<img width="712" height="400" alt="image" src="https://github.com/user-attachments/assets/f119aeeb-2f27-42ae-84f2-1b2f4cd37051" />
+
+Going to `/install-notes.txt` reveals two admin accounts with passwords, the MariaDB username and password, and notes.
+
+### `nonexistent-page`
+
+<img width="866" height="380" alt="image" src="https://github.com/user-attachments/assets/267374dc-8aa5-4910-9019-45f084fc59f4" />
+
+shows that the page could not be found.
+
+## Task 4 (SQLi login bypass)
+
+Putting a single quote in the E-mail field and anything in the password gives a syntax error
+
+Typing  ' OR '1'='1'# and anything for the password successfully bypassess the SQL
+
+<img width="869" height="282" alt="image" src="https://github.com/user-attachments/assets/916afe9d-b1d2-4650-889c-b6e6b995064b" />
+
+<img width="867" height="481" alt="image" src="https://github.com/user-attachments/assets/a6f38dfc-429d-420d-87d1-4886ef1b5cb2" />
+
+<img width="861" height="478" alt="image" src="https://github.com/user-attachments/assets/c08487b5-3e85-420a-887c-c66d311ded8f" />
+
+
+Logging in as Admin
+
+<img width="870" height="303" alt="image" src="https://github.com/user-attachments/assets/845a90df-f372-4953-ba8e-9bf3548bdd80" />
+
+<img width="849" height="414" alt="image" src="https://github.com/user-attachments/assets/3fcdc321-9292-46d3-bb30-a1003584fe96" />
+
+
+**Note**
+
+<img width="734" height="428" alt="image" src="https://github.com/user-attachments/assets/063b967a-ba8a-4a00-9738-538774f4f56c" />
+
+I will do a more in depth look at the admin accounts but I wanted to check out the Network Diagnostics page and it looks like I can type any command there with no validation.
+
+
+## Task 5 (sqlmap: Automating Discovery)
+
+<img width="888" height="388" alt="image" src="https://github.com/user-attachments/assets/91c5e70d-e73e-4ab3-9950-2116826d3cdf" />
+
+sqlmap confirmed the `connection` parameter on `/lookup` is injectable with four techniques (boolean blind, error-based, time-based blind, and a 7-column UNION query) against a MariaDB back end. The UNION column count matches the 7 columns in the original query.
+
+
+<img width="875" height="415" alt="image" src="https://github.com/user-attachments/assets/cd1a1c41-61cc-4256-9ced-0c20139058cb" />
+
+Enumerating databases (`--dbs`) returned `electra` (the application’s database) and `information_schema` (MySQL’s built-in catalogue). sqlmap reused the stored injection point from the first run.
+
+<img width="904" height="419" alt="image" src="https://github.com/user-attachments/assets/a91ce5a4-73f8-4d31-b16e-d656fa778c1c" />
+
+
+The `electra` database has 4 tables: `admins`, `bills`, `password_resets`, and `users`. `admins` and `users` hold login credentials, and `password_resets` may hold reset tokens that could allow account takeover.
+
+<img width="876" height="312" alt="image" src="https://github.com/user-attachments/assets/2ca48480-25c0-4be9-8b3c-f85fef8c9b4c" />
+
+sqlmap dumped all 15 rows of `electra.users` (`id`, `email`, `password`, `remember_token`) through the `/lookup` UNION injection. The passwords are unsalted MD5 hashes; sqlmap’s built-in dictionary cracked 14 of 15 instantly. Only `billing@ssd186.example` (id 13) resisted.
+
+
+<img width="872" height="322" alt="image" src="https://github.com/user-attachments/assets/b59f1049-fa7c-4c20-9f4e-abf65e085ada" />
+
+
+Using only the Boolean-blind technique against /quick/check, sqlmap extracted both rows of electra.admins. Both staff passwords (admin123, trustno1) cracked instantly and match the credentials leaked in install-notes.txt. trustno1 is also reused by a customer account.
+
+## Task 6
+
+<img width="584" height="185" alt="image" src="https://github.com/user-attachments/assets/47d5bd24-0f9c-4a85-bc0b-c091bfe43cff" />
+
+<img width="790" height="150" alt="image" src="https://github.com/user-attachments/assets/42563d34-5a44-4a19-ab4c-2fac1ecba917" />
+
+The photo upload blocks `.php `(blacklist) but accepts `.phtml`, which the server still executes as PHP. Uploading `shell.phtml` and requesting `/uploads/shell.phtml?cmd=id `returned `uid=33(www-data)`, confirming remote code execution as the web server user.

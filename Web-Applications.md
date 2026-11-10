@@ -445,8 +445,33 @@ Using only the Boolean-blind technique against /quick/check, sqlmap extracted bo
 
 The photo upload blocks `.php `(blacklist) but accepts `.phtml`, which the server still executes as PHP. Uploading `shell.phtml` and requesting `/uploads/shell.phtml?cmd=id `returned `uid=33(www-data)`, confirming remote code execution as the web server user.
 
-## Task 7 
+## Task 7 (crack hashes)
 
-## Task 8
+<img width="637" height="245" alt="image" src="https://github.com/user-attachments/assets/930bd739-7dbd-440e-9c0b-1267c20c415c" />
 
-## Task 9
+<img width="410" height="250" alt="image" src="https://github.com/user-attachments/assets/38b68ad2-f065-4e6e-a795-3a4da3dcbc9c" />
+
+I copied the hashes from the dump to a hashes.txt
+
+<img width="649" height="261" alt="image" src="https://github.com/user-attachments/assets/08c4c6b4-4cd2-4141-8fcf-898bb55720a6" />
+
+
+14 of 15 MD5 hashes cracked instantly with `rockyou.txt.` One (`billing@ssd186.example`) resisted the dictionary and rule-based attacks, suggesting a longer or non-dictionary password.
+
+<img width="595" height="377" alt="image" src="https://github.com/user-attachments/assets/b3a014fa-ae3d-465d-9f97-321debd1de6f" />
+
+The final hash resisted a plain dictionary attack but fell to rule-based mutation (`--rules=Jumbo`), cracking to `school2026` — a dictionary word plus the year. All 15 user hashes were ultimately recovered.
+
+## Task 8 (IDOR: Account Manipulation)
+
+<img width="655" height="448" alt="image" src="https://github.com/user-attachments/assets/713efe49-a2d3-471d-9fc3-3f12954d5411" />
+
+I first changed `id` to 3 and the `address` to IDOR-TEST-Jacob, it gave a duplicate entry error.
+
+<img width="635" height="461" alt="image" src="https://github.com/user-attachments/assets/88820c10-a5de-45df-acac-552db7dc9996" />
+
+<img width="874" height="314" alt="image" src="https://github.com/user-attachments/assets/c80ff96f-6677-44c1-9f39-1a1466478c1e" />
+
+Logged in as customer id 1, I sent `/home/profile/update?id=3&...` and the server executed `UPDATE users ... WHERE id=3`, editing another customer’s account. Confirmed by logging in as the victim and seeing the tampered name and address. Root cause: the record id comes from a client-supplied field instead of the session.
+
+

@@ -437,10 +437,16 @@ sqlmap dumped all 15 rows of `electra.users` (`id`, `email`, `password`, `rememb
 
 Using only the Boolean-blind technique against /quick/check, sqlmap extracted both rows of electra.admins. Both staff passwords (admin123, trustno1) cracked instantly and match the credentials leaked in install-notes.txt. trustno1 is also reused by a customer account.
 
-## Task 6
+## Task 6 (Upload Filter Bypass) 
 
 <img width="584" height="185" alt="image" src="https://github.com/user-attachments/assets/47d5bd24-0f9c-4a85-bc0b-c091bfe43cff" />
 
 <img width="790" height="150" alt="image" src="https://github.com/user-attachments/assets/42563d34-5a44-4a19-ab4c-2fac1ecba917" />
 
 The photo upload blocks `.php `(blacklist) but accepts `.phtml`, which the server still executes as PHP. Uploading `shell.phtml` and requesting `/uploads/shell.phtml?cmd=id `returned `uid=33(www-data)`, confirming remote code execution as the web server user.
+
+## Task 7 
+
+## Task 8
+
+## Task 9

@@ -124,13 +124,10 @@ input="password"
 
 <img width="391" height="175" alt="image" src="https://github.com/user-attachments/assets/ea725c31-be80-446e-8716-11e4bcb0f4ad" />
 
-input="password-confirm"
+input="password_confirm"
 
 <img width="417" height="263" alt="image" src="https://github.com/user-attachments/assets/70b3bbc0-f322-4f9e-b107-ed0c5b17355d" />
 
-input="submit"
-
-<img width="373" height="87" alt="image" src="https://github.com/user-attachments/assets/be3ab5f1-0aae-4175-a2f3-da4a8b76d321" />
 
 **Bill Lookup**
 

@@ -16,6 +16,8 @@
 
 [Week 8 - Linux Enumeration](Linux-Enumeration)
 
-[Week 9 - Initial Linux Access](Linux-Access)
+[Week 10 - Initial Linux Access](Linux-Access)
 
 [Week 11 - Pentesting Web Applications](Web-Applications)
+
+[Week 12 Web Vulnerabilities](Web-Vulnerabilities)
